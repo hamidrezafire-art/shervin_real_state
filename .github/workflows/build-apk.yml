@@ -10,6 +10,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,7 +27,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -o SHERWIN_ANDROID_PROJECT_v1.zip
+        run: unzip -o SHERWIN_ANDROID_PROJECT_v1.zip -d .
 
       - name: Build APK
         working-directory: SHERWIN_ANDROID_PROJECT
@@ -35,5 +36,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: sherwin-debug-apk
+          name: SHERWIN-DEBUG-APK
           path: SHERWIN_ANDROID_PROJECT/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
