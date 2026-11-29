@@ -1,0 +1,19 @@
+name: Inspect Sherwin source
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/inspect-source.yml'
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect source archive
+        run: |
+          unzip -l SHERWIN_ANDROID_PROJECT_v1.zip
+          mkdir -p /tmp/sherwin
+          unzip -oq SHERWIN_ANDROID_PROJECT_v1.zip -d /tmp/sherwin
+          find /tmp/sherwin -type f -not -path '*/.gradle/*' -print
+          echo '===== SOURCE CONTENTS ====='
+          find /tmp/sherwin -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.xml' -o -name '*.java' -o -name '*.kt' -o -name '*.gradle' -o -name '*.json' \) -print -exec sh -c 'echo "===== $1 ====="; sed -n "1,260p" "$1"' _ {} \;
